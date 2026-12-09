@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#093753">
+  <meta name="description" content="A phase-by-phase Active Directory attack and recovery briefing for the fictional Zaffre Fashion Group cyber range.">
+  <title>Identity Attack, Phase by Phase — Rubrik Cyber Range</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/be-vietnam-pro-400.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="./assets/ibm-plex-mono-400.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body class="gate-open" id="top">
+  <a class="skip-link" href="#main">Skip to the briefing</a>
+
+  <div class="access-gate" id="access-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title" aria-describedby="gate-description">
+    <div class="gate-curtain gate-curtain-left" aria-hidden="true"><span>RUBRIK / CYBER RANGE</span></div>
+    <div class="gate-curtain gate-curtain-right" aria-hidden="true"><span>AUTHORIZED LAB ONLY</span></div>
+    <div class="gate-topline">
+      <span><i aria-hidden="true"></i>ZAFFRE FASHION GROUP / SECURITY THEATER</span>
+      <button class="gate-skip" id="skip-gate" type="button">Skip intro <span aria-hidden="true">→</span></button>
+    </div>
+    <div class="gate-layout">
+      <div class="gate-copy">
+        <p class="gate-kicker">ATTACK LAB / LOGIN v0.1</p>
+        <h2 id="gate-title">Protected by<br>a <em>super secure</em><br>password.</h2>
+        <p id="gate-description">Our AI defender vibecoded this login itself. What could possibly go wrong?</p>
+        <div class="gate-assurance"><span>SECURITY LEVEL</span><strong>EXTREMELY QUESTIONABLE</strong></div>
+      </div>
+      <div class="gate-stage" role="img" aria-label="An AI defender holds the password box while a hoodie-wearing attacker waits offstage">
+        <div class="stage-floor" aria-hidden="true"></div>
+        <div class="chuckle-bubble" aria-hidden="true">Heh. Heh. Heh.</div>
+        <svg class="gate-defender" viewBox="0 0 180 230" aria-hidden="true">
+          <g class="defender-body" fill="none" stroke="#32c5ff" stroke-width="3" stroke-linejoin="round">
+            <path d="M90 34V19"/><circle cx="90" cy="14" r="6" fill="#f5c036" stroke="none"/>
+            <rect x="43" y="34" width="94" height="65" rx="20" fill="#fefeed" stroke="#fefeed" stroke-width="5"/>
+            <rect x="54" y="45" width="72" height="42" rx="12" fill="#111" stroke="none"/>
+            <circle cx="76" cy="64" r="4" fill="#32c5ff" stroke="none"/><circle cx="105" cy="64" r="4" fill="#32c5ff" stroke="none"/>
+            <path class="defender-calm-mouth" d="M84 76h13" stroke="#f5c036"/>
+            <path class="defender-sad-mouth" d="M82 79q8-10 16 0" stroke="#f5c036"/>
+            <g class="defender-sad-brows" stroke="#f5c036" stroke-width="2"><path d="M69 54l10 3M112 54l-10 3"/></g>
+            <path d="M46 105L28 119l-9 29M134 105l19 13 10 28"/>
+            <circle cx="17" cy="153" r="7" fill="#fefeed" stroke="none"/><circle cx="165" cy="151" r="7" fill="#fefeed" stroke="none"/>
+            <rect x="48" y="99" width="84" height="75" rx="13" fill="#1d201e"/>
+            <path d="M90 113l23 9v17c0 14-10 23-23 29-13-6-23-15-23-29v-17z" fill="#32c5ff" stroke="none"/>
+            <path d="M78 137l9 10 17-22" stroke="#111" stroke-width="6"/>
+            <path d="M62 174l-5 33M117 174l6 33"/><path d="M43 210h28M111 210h28" stroke="#fefeed" stroke-width="9"/>
+            <text x="90" y="193" text-anchor="middle" fill="#c0c0c0" stroke="none" font-family="monospace" font-size="7">DEFENDER</text>
+          </g>
+        </svg>
+        <svg class="gate-attacker" viewBox="0 0 220 270" aria-hidden="true">
+          <g class="attacker-body" stroke-linejoin="round">
+            <path d="M63 91Q50 48 84 24q35-27 70 2 28 24 14 68l-18 30H80z" fill="#080707" stroke="#f5c036" stroke-width="3"/>
+            <path d="M82 65q4-31 34-31t37 31l-9 36H91z" fill="#111" stroke="#343733" stroke-width="2"/>
+            <path d="M98 65h9M132 65h9" stroke="#32c5ff" stroke-width="4"/>
+            <path d="M105 83q15 15 29-1" fill="none" stroke="#fefeed" stroke-width="3"/>
+            <path d="M65 99q51-24 99 0l23 106H46z" fill="#151715" stroke="#343733" stroke-width="3"/>
+            <path d="M64 103L43 177M158 104l25 55" fill="none" stroke="#151715" stroke-width="20"/>
+            <path d="M64 103L43 177M158 104l25 55" fill="none" stroke="#f5c036" stroke-width="2"/>
+            <path d="M72 115h84l-13 58H84z" fill="#111" stroke="#32c5ff" stroke-width="3"/><circle cx="114" cy="143" r="6" fill="#32c5ff"/>
+            <path d="M60 176h97" stroke="#f5c036" stroke-width="3"/>
+            <g class="attacker-standing-leg"><path d="M139 199l12 52" stroke="#151715" stroke-width="24"/><path d="M143 253h40" stroke="#f5c036" stroke-width="15"/></g>
+            <g class="attacker-kick-leg"><path d="M84 199l-4 52" stroke="#151715" stroke-width="24"/><path d="M72 254h38" stroke="#f5c036" stroke-width="15"/></g>
+          </g>
+        </svg>
+        <form class="password-console" id="gate-form" autocomplete="off">
+          <div class="console-topline"><span><i aria-hidden="true"></i>AI-GUARDED LOGIN</span><span>TLS: EMOTIONAL</span></div>
+          <label for="gate-password">Super secure password</label>
+          <div class="password-row"><input id="gate-password" name="password" type="password" placeholder="Enter password" aria-label="Super secure password"><button type="submit">Enter <span aria-hidden="true">→</span></button></div>
+          <p>No humans were consulted during development.</p>
+        </form>
+      </div>
+    </div>
+    <p class="gate-status" id="gate-status" aria-live="polite">AWAITING A TOTALLY UNGUESSABLE PASSWORD</p>
+  </div>
+
+  <svg class="svg-defs" aria-hidden="true" width="0" height="0">
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#FFFFFF"/></marker>
+      <marker id="arrow-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#EBFF00"/></marker>
+    </defs>
+  </svg>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Rubrik Cyber Range, back to top"><span class="brand-mark" aria-hidden="true">R/</span><span>RUBRIK / CYBER RANGE</span></a>
+    <nav class="top-nav" aria-label="Main navigation"><a href="#evidence">Evidence</a><a href="#phase-1">Attack phases</a><a href="#recovery">Recovery</a></nav>
+    <div class="header-controls"><button id="print-brief" class="print-button" type="button">Print briefing <span aria-hidden="true">↗</span></button></div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <p class="eyebrow">ZAFFRE FASHION GROUP / AUTHORIZED ATTACK LAB</p>
+      <div class="hero-grid">
+        <div><h1 id="hero-title">Identity attack,<br>phase by phase.</h1><p class="hero-lede">One phished user. Five connected techniques. Follow what changes, what the attacker gains, what defenders can observe, and what recovery must invalidate.</p><div class="hero-actions"><a class="button" href="#phase-1">Start with Kerberoasting <span aria-hidden="true">↓</span></a><a class="text-link" href="#recovery">Skip to recovery proof <span aria-hidden="true">→</span></a></div></div>
+        <aside class="lab-boundary"><p class="mono-label">READ THIS BEFORE THE DEMO</p><h2>An authorized lab.<br>Real adversary techniques.</h2><p>This guided exercise makes each step visible and repeatable. Treat every technique as a realistic post-compromise action that deserves preparation.</p><p>The techniques are documented in real intrusions, and hands-on activity can move quickly. Use the exercise to assess your own exposure, practice recovery decisions, and leave with concrete questions for your security team.</p><dl><div><dt>Starting identity</dt><dd>Sally / ordinary domain user</dd></div><div><dt>Ending condition</dt><dd>Forged domain identity</dd></div><div><dt>Exercise boundary</dt><dd>Protocol activity only / isolated lab</dd></div></dl></aside>
+      </div>
+      <div class="chain-strip" aria-label="Attack chain"><span>PHISHED USER</span><b>→</b><span>SERVICE ACCOUNT</span><b>→</b><span>DIRECTORY SECRETS</span><b>→</b><span>FORGED TICKETS + POLICY</span><b>→</b><span>DOMAIN CONTROL</span></div>
+    </section>
+
+    <section class="evidence wrap" id="evidence" aria-labelledby="evidence-title">
+      <div class="section-intro"><p class="eyebrow">REAL-WORLD CONTEXT / DIFFERENT MEASURES</p><h2 id="evidence-title">The clock is already running.</h2><p>Assume some prevention will fail. These figures describe separate research populations; they are not a single incident timeline or a forecast of customer loss.</p></div>
+      <div class="stat-list">
+        <article><p class="stat-value">22 <span>seconds</span></p><div><h3>Median initial-access hand-off</h3><p>Mandiant’s 2025 investigations: the median time from initial access to hand-off to another threat actor, down from more than eight hours in 2022.</p><a href="https://www.helpnetsecurity.com/2026/03/24/mandiant-m-trends-2026-report/" target="_blank" rel="noopener">Mandiant M-Trends 2026 coverage <span aria-hidden="true">↗</span></a></div></article>
+        <article><p class="stat-value">14 <span>days</span></p><div><h3>Global median dwell time</h3><p>The same report measured about nine days for internally detected intrusions. Dwell time and access hand-off answer different questions.</p><a href="https://www.helpnetsecurity.com/2026/03/24/mandiant-m-trends-2026-report/" target="_blank" rel="noopener">Read the reported figures <span aria-hidden="true">↗</span></a></div></article>
+        <article><p class="stat-value">$4.99<span>M</span></p><div><h3>Global average breach cost</h3><p>IBM’s 2026 study covered 602 organizations with breaches between March 2025 and February 2026. It is a research average, not a customer estimate.</p><a href="https://newsroom.ibm.com/2026-07-29-ibm-study-one-in-four-malicious-breaches-are-ai-enabled,-costing-companies-6-million-on-average" target="_blank" rel="noopener">IBM Cost of a Data Breach 2026 <span aria-hidden="true">↗</span></a></div></article>
+      </div>
+      <p class="evidence-note"><strong>Assume breach, then rehearse the decision.</strong> Can the team identify malicious directory changes, select a recovery point that predates them, invalidate exposed keys, and prove the result?</p>
+    </section>
+
+    <nav class="chain-nav" aria-label="Five attack phases"><div class="wrap"><span>THE CHAIN</span><a href="#phase-1"><b>01</b>Kerberoast</a><a href="#phase-2"><b>02</b>ACL persistence</a><a href="#phase-3"><b>03</b>Silver Ticket</a><a href="#phase-4"><b>04</b>GPO persistence</a><a href="#phase-5"><b>05</b>Golden Ticket</a></div></nav>
+
+    <section class="attack-phase wrap" id="phase-1" aria-labelledby="phase-1-title">
+      <header class="phase-header"><div class="phase-number">01<span>/05</span></div><div><p class="eyebrow">KERBEROASTING / SERVICE ACCOUNT ACCESS</p><h2 id="phase-1-title">Request a ticket.<br>Take the password guessing offline.</h2></div><a class="technique-link" href="https://attack.mitre.org/techniques/T1558/003/" target="_blank" rel="noopener">MITRE T1558.003 <span aria-hidden="true">↗</span></a></header>
+      <div class="phase-explainer"><p class="lead">Sally’s ordinary domain account can request a Kerberos service ticket. Part of that ticket is encrypted with a key derived from the service account’s password. The attacker saves the material and guesses passwords on their own machine until one opens it.</p><p><strong>The important distinction:</strong> the ticket request uses a legitimate Kerberos exchange. The password guessing happens later, away from the domain controller’s login screens. In this lab, the cracked account has enough privilege for the next phase.</p></div>
+      <div class="sequence-layout">
+        <figure class="sequence" data-sequence="1" data-step="0">
+          <div class="sequence-bar"><span>REPLAYABLE SEQUENCE / 4 STATES</span><button type="button" class="play-sequence" data-play="1" aria-label="Play Kerberoasting sequence">Play sequence <span aria-hidden="true">▶</span></button></div>
+          <svg class="attack-animation" viewBox="0 0 760 400" role="img" aria-labelledby="a1-title a1-desc">
+            <title id="a1-title">Kerberoasting in four states</title><desc id="a1-desc">Sally requests a service ticket from the domain controller. The attacker takes the encrypted ticket offline, guesses the service password, and gains the service account.</desc>
+            <g class="diagram-grid" aria-hidden="true"><path d="M0 80h760M0 160h760M0 240h760M0 320h760M152 0v400M304 0v400M456 0v400M608 0v400"/></g>
+            <g class="actor"><rect x="38" y="130" width="142" height="132" rx="3"/><text x="109" y="159" class="node-kicker">STARTING ACCESS</text><circle cx="109" cy="193" r="20" class="actor-head"/><path d="M76 241q33-43 66 0" class="actor-body"/><text x="109" y="286" class="node-label">SALLY / DOMAIN USER</text></g>
+            <g class="actor"><rect x="312" y="72" width="142" height="108" rx="3"/><text x="383" y="101" class="node-kicker">KERBEROS KDC</text><path d="M342 129h82M342 146h56" class="node-lines"/><text x="383" y="204" class="node-label">DOMAIN CONTROLLER</text></g>
+            <g class="actor"><rect x="574" y="72" width="142" height="108" rx="3"/><text x="645" y="101" class="node-kicker">SPN / SQL SERVICE</text><path d="M604 125h82v29h-82zM604 139h82" class="node-lines"/><text x="645" y="204" class="node-label">SERVICE ACCOUNT</text></g>
+            <g class="step step-1"><path d="M180 154C238 154 246 125 312 125" class="wire" marker-end="url(#arrow)"/><path d="M454 112h120" class="wire faint"/><g class="ticket" transform="translate(224 91)"><path d="M0 0h58v18q-10 9 0 18v18H0V36q10-9 0-18z"/><text x="29" y="31">TGS</text></g><text x="232" y="175" class="action-label">1 / REQUEST SERVICE TICKET</text></g>
+            <g class="step step-2"><path d="M312 157C262 218 235 280 174 306" class="wire moving" marker-end="url(#arrow-yellow)"/><g class="offline" transform="translate(42 296)"><rect width="224" height="69"/><text x="16" y="24" class="node-kicker">ATTACKER LAPTOP / OFFLINE</text><text x="16" y="49" class="code-line">guess → compare → repeat</text></g><g class="ticket ticket-dark" transform="translate(280 236)"><path d="M0 0h58v18q-10 9 0 18v18H0V36q10-9 0-18z"/><text x="29" y="31">TGS</text></g></g>
+            <g class="step step-3"><path d="M267 329C405 329 487 249 612 180" class="wire success" marker-end="url(#arrow)"/><g class="result" transform="translate(492 274)"><rect width="224" height="82"/><text x="16" y="25" class="node-kicker">PASSWORD RECOVERED</text><text x="16" y="51" class="result-title">SERVICE ACCOUNT</text><text x="16" y="69" class="result-small">privilege available for Phase 2</text></g></g>
+          </svg>
+          <figcaption class="sequence-caption" aria-live="polite">Ready: Sally starts with ordinary domain credentials.</figcaption>
+          <div class="sequence-steps" role="group" aria-label="Kerberoasting animation steps"><button type="button" data-step-button="0" aria-pressed="true"><span>00</span>Starting access</button><button type="button" data-step-button="1" aria-pressed="false"><span>01</span>Request ticket</button><button type="button" data-step-button="2" aria-pressed="false"><span>02</span>Guess offline</button><button type="button" data-step-button="3" aria-pressed="false"><span>03</span>Use account</button></div>
+        </figure>
+        <aside class="proof-panel"><p class="mono-label">PROOF FROM THIS LAB</p><dl><div><dt>Input</dt><dd>Sally’s phished domain credentials and a service principal name.</dd></div><div><dt>Observable result</dt><dd>A service ticket is exported; offline password recovery succeeds.</dd></div><div><dt>Hand-off</dt><dd>The recovered service account can perform the ACL changes in Phase 2.</dd></div></dl><p class="sanitized">Credentials and cracking output are deliberately omitted from this briefing.</p></aside>
+      </div>
+      <div class="defender-grid"><article><p class="mono-label">WHAT A DEFENDER CAN OBSERVE</p><h3>Service-ticket requests and account behavior</h3><p>Directory and Kerberos telemetry can provide context, but a single ticket request is not automatically malicious. Microsoft recommends managed service accounts or long, random service credentials to make offline guessing impractical.</p></article><article class="rubrik-fit"><p class="mono-label">WHERE RUBRIK FITS</p><h3>Recovery points, not a verdict on every TGS request</h3><p>Protected Active Directory backups preserve recovery points from before identity compromise. The Kerberoast itself is not being presented as a Rubrik anomaly-detection claim.</p></article></div>
+
+      <a class="next-phase" href="#phase-2"><span>Next / 02</span><strong>The service account changes Sally’s permissions.</strong><b aria-hidden="true">↓</b></a>
+    </section>
+
+    <section class="attack-phase wrap" id="phase-2" aria-labelledby="phase-2-title">
+      <header class="phase-header"><div class="phase-number">02<span>/05</span></div><div><p class="eyebrow">ACL PERSISTENCE + DCSYNC / DIRECTORY SECRETS</p><h2 id="phase-2-title">Change the rules.<br>Replicate the credentials.</h2></div><a class="technique-link" href="https://attack.mitre.org/techniques/T1098/" target="_blank" rel="noopener">MITRE T1098 <span aria-hidden="true">↗</span></a></header>
+      <div class="phase-explainer"><p class="lead">Using the service account’s privilege, the attacker writes two kinds of access control entries. One modifies the protected AdminSDHolder security descriptor; the other gives Sally replication rights at the domain root.</p><p><strong>Why both matter:</strong> AdminSDHolder/SDProp can propagate restrictive permissions to protected accounts and groups, creating a recurring persistence mechanism. The domain-root replication rights enable the immediate DCSync proof. DCSync uses directory replication protocols to request secrets; it does not download the literal <code>NTDS.dit</code> file.</p></div>
+      <div class="sequence-layout">
+        <figure class="sequence" data-sequence="2" data-step="0">
+          <div class="sequence-bar"><span>REPLAYABLE SEQUENCE / 4 STATES</span><button type="button" class="play-sequence" data-play="2" aria-label="Play ACL persistence and DCSync sequence">Play sequence <span aria-hidden="true">▶</span></button></div>
+          <svg class="attack-animation" viewBox="0 0 760 400" role="img" aria-labelledby="a2-title a2-desc">
+            <title id="a2-title">ACL persistence and DCSync in four states</title><desc id="a2-desc">The compromised service account changes AdminSDHolder and domain-root permissions. Sally then replicates directory secrets, including the ZF-DC1 machine key and krbtgt material.</desc>
+            <g class="diagram-grid" aria-hidden="true"><path d="M0 80h760M0 160h760M0 240h760M0 320h760M152 0v400M304 0v400M456 0v400M608 0v400"/></g>
+            <g class="actor"><rect x="34" y="68" width="160" height="102" rx="3"/><text x="114" y="97" class="node-kicker">COMPROMISED</text><text x="114" y="128" class="node-title">SERVICE</text><text x="114" y="149" class="node-title">ACCOUNT</text><text x="114" y="194" class="node-label">PRIVILEGED WRITER</text></g>
+            <g class="actor"><rect x="272" y="51" width="208" height="133" rx="3"/><text x="376" y="78" class="node-kicker">ACTIVE DIRECTORY</text><path d="M300 99h152M300 126h152M300 153h152" class="node-lines"/><text x="376" y="208" class="node-label">SECURITY DESCRIPTORS</text></g>
+            <g class="actor"><rect x="563" y="68" width="158" height="102" rx="3"/><text x="642" y="97" class="node-kicker">ORDINARY USER</text><circle cx="642" cy="127" r="16" class="actor-head"/><text x="642" y="194" class="node-label">SALLY</text></g>
+            <g class="step step-1"><path d="M194 119h78" class="wire" marker-end="url(#arrow)"/><g class="acl-edit" transform="translate(292 92)"><rect width="164" height="74"/><text x="12" y="22" class="code-line">AdminSDHolder / ACE</text><text x="12" y="47" class="code-line">Domain root / repl.</text><text x="12" y="65" class="result-small">Sally granted rights</text></g></g>
+            <g class="step step-2"><path d="M480 137C528 137 520 119 563 119" class="wire success" marker-end="url(#arrow)"/><path d="M624 170C624 242 518 245 454 267" class="wire moving" marker-end="url(#arrow-yellow)"/><g class="result" transform="translate(266 232)"><rect width="240" height="75"/><text x="14" y="23" class="node-kicker">DRSUAPI / DSGETNCCHANGES</text><text x="14" y="49" class="result-title">DCSYNC AS SALLY</text><text x="14" y="65" class="result-small">replication rights now do the work</text></g></g>
+            <g class="step step-3"><path d="M266 283H64" class="wire success" marker-end="url(#arrow)"/><g class="secret-output" transform="translate(34 232)"><rect width="206" height="130"/><text x="14" y="25" class="node-kicker">REPLICATED KEY MATERIAL</text><text x="14" y="56" class="secret-name">ZF-DC1$</text><text x="14" y="75" class="result-small">machine key → Phase 3</text><text x="14" y="103" class="secret-name">krbtgt</text><text x="14" y="122" class="result-small">domain key → Phase 5</text></g></g>
+          </svg>
+          <figcaption class="sequence-caption" aria-live="polite">Ready: the compromised service account can write directory permissions.</figcaption>
+          <div class="sequence-steps" role="group" aria-label="ACL persistence animation steps"><button type="button" data-step-button="0" aria-pressed="true"><span>00</span>Privileged access</button><button type="button" data-step-button="1" aria-pressed="false"><span>01</span>Write ACLs</button><button type="button" data-step-button="2" aria-pressed="false"><span>02</span>Run DCSync</button><button type="button" data-step-button="3" aria-pressed="false"><span>03</span>Carry keys forward</button></div>
+        </figure>
+        <aside class="proof-panel"><p class="mono-label">PROOF FROM THIS LAB</p><dl><div><dt>Persistence</dt><dd>Sally appears in the modified AdminSDHolder and domain-root access controls.</dd></div><div><dt>DCSync result</dt><dd>Sally can request domain credential material through replication.</dd></div><div><dt>Continuity</dt><dd>The phase prints sanitized labels for the <code>ZF-DC1$</code> and <code>krbtgt</code> material used later; this page shows no secret values.</dd></div></dl><p class="sanitized">The ACL modifications are visible in Rubrik’s immutable activity log.</p></aside>
+      </div>
+      <div class="defender-grid"><article><p class="mono-label">WHAT A DEFENDER CAN OBSERVE</p><h3>Security-descriptor writes and replication behavior</h3><p>Directory change auditing can show who changed the ACLs. Replication from an unexpected account or host deserves investigation. AdminSDHolder propagation and domain-root replication ACEs should be explained separately.</p></article><article class="rubrik-fit"><p class="mono-label">WHERE RUBRIK FITS</p><h3>Immutable activity evidence for scoping and point selection</h3><p>Rubrik records the ACL changes in its immutable activity log. That is activity evidence, not an anomaly-detection verdict. Investigators use the writer and timestamp to choose a recovery point before the changes.</p></article></div>
+
+      <a class="next-phase" href="#phase-3"><span>Next / 03</span><strong>The ZF-DC1$ machine key signs one forged service ticket.</strong><b aria-hidden="true">↓</b></a>
+    </section>
+
+    <section class="attack-phase wrap" id="phase-3" aria-labelledby="phase-3-title">
+      <header class="phase-header"><div class="phase-number">03<span>/05</span></div><div><p class="eyebrow">SILVER TICKET / ONE SERVICE</p><h2 id="phase-3-title">Forge a service ticket.<br>Go directly to the target.</h2></div><a class="technique-link" href="https://attack.mitre.org/techniques/T1558/002/" target="_blank" rel="noopener">MITRE T1558.002 <span aria-hidden="true">↗</span></a></header>
+      <div class="phase-explainer"><p class="lead">Phase 2 exposed the <code>ZF-DC1$</code> machine key. The attacker uses that key to forge a Kerberos service ticket for <code>cifs/ZF-DC1.zaffrefashiongroup.com</code>, claiming the Administrator identity.</p><p><strong>Scope matters:</strong> this is a forged ticket for one service on one host, not a master key for every machine. It is presented directly to the CIFS service, so there is no KDC ticket-issuance exchange for the forged ticket itself. Service-side logon evidence can still exist.</p></div>
+      <div class="sequence-layout">
+        <figure class="sequence" data-sequence="3" data-step="0">
+          <div class="sequence-bar"><span>REPLAYABLE SEQUENCE / 4 STATES</span><button type="button" class="play-sequence" data-play="3" aria-label="Play Silver Ticket sequence">Play sequence <span aria-hidden="true">▶</span></button></div>
+          <svg class="attack-animation" viewBox="0 0 760 400" role="img" aria-labelledby="a3-title a3-desc">
+            <title id="a3-title">Silver Ticket in four states</title><desc id="a3-desc">The attacker uses the ZF-DC1 machine key to forge a CIFS service ticket for Administrator, presents it directly to ZF-DC1, and reads a directory over SMB without asking the KDC to issue that ticket.</desc>
+            <g class="diagram-grid" aria-hidden="true"><path d="M0 80h760M0 160h760M0 240h760M0 320h760M152 0v400M304 0v400M456 0v400M608 0v400"/></g>
+            <g class="actor"><rect x="34" y="62" width="177" height="113" rx="3"/><text x="122" y="91" class="node-kicker">FROM PHASE 2</text><text x="122" y="126" class="node-title">ZF-DC1$</text><text x="122" y="151" class="node-copy">machine key material</text><text x="122" y="199" class="node-label">SIGNING KEY</text></g>
+            <g class="actor"><rect x="298" y="44" width="164" height="103" rx="3"/><text x="380" y="73" class="node-kicker">KERBEROS KDC</text><path d="M327 101h106M327 121h72" class="node-lines"/><text x="380" y="171" class="node-label">NOT ASKED TO ISSUE</text></g>
+            <g class="actor"><rect x="552" y="62" width="172" height="113" rx="3"/><text x="638" y="91" class="node-kicker">TARGET SERVICE</text><text x="638" y="126" class="node-title">CIFS / SMB</text><text x="638" y="151" class="node-copy">ZF-DC1</text><text x="638" y="199" class="node-label">VALIDATES WITH MACHINE KEY</text></g>
+            <g class="step step-1"><path d="M122 175v53" class="wire" marker-end="url(#arrow)"/><g class="forger" transform="translate(34 239)"><rect width="253" height="106"/><text x="15" y="26" class="node-kicker">LOCAL TICKET FORGERY</text><text x="15" y="54" class="result-title">ADMINISTRATOR / RID 500</text><text x="15" y="79" class="code-line">cifs/ZF-DC1.zaffre…</text><text x="15" y="96" class="result-small">signed with ZF-DC1$ key</text></g></g>
+            <g class="step step-2"><g class="ticket ticket-silver" transform="translate(329 239)"><path d="M0 0h104v25q-13 13 0 26v25H0V51q13-13 0-26z"/><text x="52" y="31">SILVER</text><text x="52" y="52">CIFS</text></g><path d="M435 278C498 278 498 159 552 145" class="wire moving" marker-end="url(#arrow-yellow)"/><path d="M287 278h42" class="wire faint"/><g class="no-kdc"><path d="M315 181l129 47M444 181l-129 47"/><text x="380" y="249">NO 4768 / 4769 FOR FORGED TICKET</text></g></g>
+            <g class="step step-3"><path d="M638 175v70" class="wire success" marker-end="url(#arrow)"/><g class="result" transform="translate(505 259)"><rect width="219" height="100"/><text x="15" y="25" class="node-kicker">SERVICE-SIDE PROOF</text><text x="15" y="53" class="result-title">SMB READ SUCCEEDS</text><text x="15" y="76" class="result-small">Kerberos-authenticated directory list</text><text x="15" y="92" class="result-small">4624 may still be visible</text></g></g>
+          </svg>
+          <figcaption class="sequence-caption" aria-live="polite">Ready: Phase 2 supplied the ZF-DC1$ machine key.</figcaption>
+          <div class="sequence-steps" role="group" aria-label="Silver Ticket animation steps"><button type="button" data-step-button="0" aria-pressed="true"><span>00</span>Machine key</button><button type="button" data-step-button="1" aria-pressed="false"><span>01</span>Forge CIFS ticket</button><button type="button" data-step-button="2" aria-pressed="false"><span>02</span>Present directly</button><button type="button" data-step-button="3" aria-pressed="false"><span>03</span>Prove SMB access</button></div>
+        </figure>
+        <aside class="proof-panel"><p class="mono-label">PROOF FROM THIS LAB</p><dl><div><dt>Input</dt><dd><code>ZF-DC1$</code> key material replicated during Phase 2.</dd></div><div><dt>Forged identity</dt><dd>Administrator RID 500 in a ticket for the ZF-DC1 CIFS service.</dd></div><div><dt>Service proof</dt><dd>A Kerberos-authenticated SMB directory read succeeds against the intended target.</dd></div></dl><p class="sanitized">No domain-wide access claim is inferred from this one-service proof.</p></aside>
+      </div>
+      <div class="defender-grid"><article><p class="mono-label">WHAT A DEFENDER CAN OBSERVE</p><h3>Service-side logons without matching issuance events</h3><p>No 4768 or 4769 event is expected when the forged Silver Ticket is created locally. A successful service logon such as 4624 can still appear on the target, so absence of KDC issuance is not absence of all evidence.</p></article><article class="rubrik-fit"><p class="mono-label">WHERE RUBRIK FITS</p><h3>Invalidate the key that signed the ticket</h3><p>In this lab, recovery changes the <code>ZF-DC1$</code> machine key, so the old forged ticket stops verifying. A Silver Ticket signed by a service account requires that service credential to be rotated separately.</p></article></div>
+
+      <a class="next-phase" href="#phase-4"><span>Next / 04</span><strong>Group Policy becomes the distribution mechanism.</strong><b aria-hidden="true">↓</b></a>
+    </section>
+
+    <section class="attack-phase wrap" id="phase-4" aria-labelledby="phase-4-title">
+      <header class="phase-header"><div class="phase-number">04<span>/05</span></div><div><p class="eyebrow">GPO PERSISTENCE / POLICY DISTRIBUTION</p><h2 id="phase-4-title">Modify policy.<br>Let normal distribution carry it.</h2></div><a class="technique-link" href="https://attack.mitre.org/techniques/T1484/001/" target="_blank" rel="noopener">MITRE T1484.001 <span aria-hidden="true">↗</span></a></header>
+      <div class="phase-explainer"><p class="lead">The attacker creates a Group Policy Object, links it into the domain, and places a startup instruction in SYSVOL. Domain computers can then retrieve that instruction through the same policy system IT uses for legitimate administration.</p><p><strong>The lab boundary:</strong> the demonstration proves the directory and SYSVOL changes without turning the demo domain into a ransomware scene. The point is that one central identity change can become persistent, repeatable endpoint behavior.</p></div>
+      <div class="sequence-layout">
+        <figure class="sequence" data-sequence="4" data-step="0">
+          <div class="sequence-bar"><span>REPLAYABLE SEQUENCE / 4 STATES</span><button type="button" class="play-sequence" data-play="4" aria-label="Play GPO persistence sequence">Play sequence <span aria-hidden="true">▶</span></button></div>
+          <svg class="attack-animation" viewBox="0 0 760 400" role="img" aria-labelledby="a4-title a4-desc">
+            <title id="a4-title">GPO persistence in four states</title><desc id="a4-desc">The attacker creates and links a Group Policy Object, stores a startup instruction in SYSVOL, and domain computers retrieve the policy. Rubrik's immutable activity log records the changes.</desc>
+            <g class="diagram-grid" aria-hidden="true"><path d="M0 80h760M0 160h760M0 240h760M0 320h760M152 0v400M304 0v400M456 0v400M608 0v400"/></g>
+            <g class="actor"><rect x="36" y="63" width="165" height="108" rx="3"/><text x="118" y="91" class="node-kicker">ATTACKER ACCESS</text><path d="M70 116h96M70 139h64" class="node-lines"/><text x="118" y="195" class="node-label">POLICY WRITE PERMISSION</text></g>
+            <g class="actor"><rect x="294" y="48" width="178" height="123" rx="3"/><text x="383" y="77" class="node-kicker">GROUP POLICY</text><text x="383" y="108" class="node-title">NEW GPO</text><text x="383" y="137" class="node-copy">linked to the domain</text><text x="383" y="195" class="node-label">DIRECTORY OBJECT + LINK</text></g>
+            <g class="actor"><rect x="556" y="48" width="168" height="123" rx="3"/><text x="640" y="77" class="node-kicker">SYSVOL</text><path d="M585 100h110v45H585zM585 116h110" class="node-lines"/><text x="640" y="195" class="node-label">POLICY FILES</text></g>
+            <g class="step step-1"><path d="M201 117h93" class="wire" marker-end="url(#arrow)"/><g class="acl-edit" transform="translate(314 88)"><rect width="139" height="64"/><text x="12" y="24" class="code-line">create GPO</text><text x="12" y="47" class="code-line">link to domain</text></g></g>
+            <g class="step step-2"><path d="M472 110h84" class="wire" marker-end="url(#arrow)"/><g class="policy-file" transform="translate(581 98)"><rect width="118" height="56"/><text x="12" y="22" class="code-line">startup script</text><text x="12" y="42" class="result-small">stored in SYSVOL</text></g><path d="M383 171v61M640 171v61" class="wire faint"/></g>
+            <g class="step step-3"><path d="M383 171v61h257v-61M313 232v47M487 232v47M661 232v47" class="wire success" marker-end="url(#arrow)"/><g class="endpoint" transform="translate(249 288)"><rect width="128" height="70"/><path d="M24 18h80v34H24zM14 58h100"/><text x="64" y="87" class="node-label">CLIENT 01</text></g><g class="endpoint" transform="translate(423 288)"><rect width="128" height="70"/><path d="M24 18h80v34H24zM14 58h100"/><text x="64" y="87" class="node-label">CLIENT 02</text></g><g class="endpoint" transform="translate(597 288)"><rect width="128" height="70"/><path d="M24 18h80v34H24zM14 58h100"/><text x="64" y="87" class="node-label">CLIENT 03</text></g></g>
+          </svg>
+          <figcaption class="sequence-caption" aria-live="polite">Ready: the attacker has permission to create and link Group Policy.</figcaption>
+          <div class="sequence-steps" role="group" aria-label="GPO persistence animation steps"><button type="button" data-step-button="0" aria-pressed="true"><span>00</span>Policy access</button><button type="button" data-step-button="1" aria-pressed="false"><span>01</span>Create + link</button><button type="button" data-step-button="2" aria-pressed="false"><span>02</span>Write SYSVOL</button><button type="button" data-step-button="3" aria-pressed="false"><span>03</span>Policy reaches clients</button></div>
+        </figure>
+        <aside class="proof-panel"><p class="mono-label">PROOF FROM THIS LAB</p><dl><div><dt>Directory proof</dt><dd>A new GPO exists and is linked at the intended scope.</dd></div><div><dt>SYSVOL proof</dt><dd>The startup instruction is present in the policy’s file share.</dd></div><div><dt>Attribution</dt><dd>The activity record identifies the change and supports recovery-point selection.</dd></div></dl><p class="sanitized">The potentially disruptive payload is not exercised during the customer demo.</p></aside>
+      </div>
+      <div class="defender-grid"><article><p class="mono-label">WHAT A DEFENDER CAN OBSERVE</p><h3>New policy objects, links, and SYSVOL writes</h3><p>Change auditing and endpoint telemetry can expose different parts of the activity. Real ransomware operators have used Group Policy for distribution; that does not mean every new GPO is hostile.</p></article><article class="rubrik-fit"><p class="mono-label">WHERE RUBRIK FITS</p><h3>Activity evidence prevents restoring the policy backdoor</h3><p>GPO creation and link changes appear in Rubrik’s immutable activity log. This is logged activity, not an anomaly verdict. The selected recovery point must predate the malicious changes.</p></article></div>
+
+      <a class="next-phase" href="#phase-5"><span>Next / 05</span><strong>The krbtgt key from Phase 2 becomes a forged domain identity.</strong><b aria-hidden="true">↓</b></a>
+    </section>
+
+    <section class="attack-phase wrap" id="phase-5" aria-labelledby="phase-5-title">
+      <header class="phase-header"><div class="phase-number">05<span>/05</span></div><div><p class="eyebrow">GOLDEN TICKET / DOMAIN IDENTITY</p><h2 id="phase-5-title">Forge the TGT.<br>Claim administrative identity.</h2></div><a class="technique-link" href="https://attack.mitre.org/techniques/T1558/001/" target="_blank" rel="noopener">MITRE T1558.001 <span aria-hidden="true">↗</span></a></header>
+      <div class="phase-explainer"><p class="lead">The <code>krbtgt</code> material replicated in Phase 2 signs Kerberos ticket-granting tickets for the domain. The attacker forges a TGT claiming Administrator privilege, then uses it in subsequent Kerberos exchanges to request service access.</p><p><strong>Unlike the Silver Ticket:</strong> the Golden Ticket is a forged TGT, so the KDC participates when the attacker requests service tickets with it. Resetting Sally’s password does not change the domain’s <code>krbtgt</code> signing key.</p></div>
+      <div class="sequence-layout">
+        <figure class="sequence" data-sequence="5" data-step="0">
+          <div class="sequence-bar"><span>REPLAYABLE SEQUENCE / 4 STATES</span><button type="button" class="play-sequence" data-play="5" aria-label="Play Golden Ticket sequence">Play sequence <span aria-hidden="true">▶</span></button></div>
+          <svg class="attack-animation" viewBox="0 0 760 400" role="img" aria-labelledby="a5-title a5-desc">
+            <title id="a5-title">Golden Ticket in four states</title><desc id="a5-desc">The attacker uses krbtgt material to forge an Administrator TGT, requests a service ticket from the KDC, and obtains domain administrative access. Recovery resets krbtgt twice.</desc>
+            <g class="diagram-grid" aria-hidden="true"><path d="M0 80h760M0 160h760M0 240h760M0 320h760M152 0v400M304 0v400M456 0v400M608 0v400"/></g>
+            <g class="actor"><rect x="35" y="59" width="175" height="112" rx="3"/><text x="122" y="88" class="node-kicker">FROM PHASE 2</text><text x="122" y="123" class="node-title">krbtgt</text><text x="122" y="148" class="node-copy">domain signing material</text><text x="122" y="195" class="node-label">TGT SIGNING KEY</text></g>
+            <g class="actor"><rect x="298" y="59" width="166" height="112" rx="3"/><text x="381" y="88" class="node-kicker">KERBEROS KDC</text><path d="M328 114h106M328 137h73" class="node-lines"/><text x="381" y="195" class="node-label">ISSUES SERVICE TICKET</text></g>
+            <g class="actor"><rect x="554" y="59" width="171" height="112" rx="3"/><text x="639" y="88" class="node-kicker">DOMAIN RESOURCE</text><path d="M584 114h111M584 137h80" class="node-lines"/><text x="639" y="195" class="node-label">ACCEPTS ADMIN CLAIM</text></g>
+            <g class="step step-1"><path d="M122 171v53" class="wire" marker-end="url(#arrow)"/><g class="ticket ticket-gold" transform="translate(45 240)"><path d="M0 0h151v24q-13 13 0 26v24H0V50q13-13 0-26z"/><text x="75" y="29">GOLDEN TGT</text><text x="75" y="53">ADMINISTRATOR</text></g><text x="42" y="339" class="action-label">SIGNED WITH OLD krbtgt KEY</text></g>
+            <g class="step step-2"><path d="M196 268C249 268 241 151 298 137" class="wire moving" marker-end="url(#arrow-yellow)"/><path d="M381 171v56" class="wire" marker-end="url(#arrow)"/><g class="result" transform="translate(294 239)"><rect width="174" height="76"/><text x="14" y="24" class="node-kicker">KDC EXCHANGE</text><text x="14" y="50" class="result-title">SERVICE TICKET</text><text x="14" y="66" class="result-small">requested using forged TGT</text></g></g>
+            <g class="step step-3"><path d="M468 277C523 277 504 154 554 139" class="wire success" marker-end="url(#arrow)"/><g class="result result-dark" transform="translate(528 246)"><rect width="197" height="115"/><text x="15" y="25" class="node-kicker">LAB PROOF</text><text x="15" y="54" class="result-title">DOMAIN ADMIN</text><text x="15" y="78" class="result-small">privileged SMB read succeeds</text><path d="M15 94h167"/><text x="15" y="109" class="result-small">ADFR: reset krbtgt twice</text></g></g>
+          </svg>
+          <figcaption class="sequence-caption" aria-live="polite">Ready: Phase 2 supplied the domain’s krbtgt key material.</figcaption>
+          <div class="sequence-steps" role="group" aria-label="Golden Ticket animation steps"><button type="button" data-step-button="0" aria-pressed="true"><span>00</span>Domain key</button><button type="button" data-step-button="1" aria-pressed="false"><span>01</span>Forge TGT</button><button type="button" data-step-button="2" aria-pressed="false"><span>02</span>Request service ticket</button><button type="button" data-step-button="3" aria-pressed="false"><span>03</span>Prove admin access</button></div>
+        </figure>
+        <aside class="proof-panel"><p class="mono-label">PROOF FROM THIS LAB</p><dl><div><dt>Input</dt><dd><code>krbtgt</code> key material replicated by Sally in Phase 2.</dd></div><div><dt>Forged identity</dt><dd>An Administrator TGT created without a normal Administrator login.</dd></div><div><dt>Domain proof</dt><dd>A subsequent Kerberos exchange produces service access with administrative privilege.</dd></div></dl><p class="sanitized">Recovery tests both a saved ticket and a fresh ticket made with the old key.</p></aside>
+      </div>
+      <div class="defender-grid"><article><p class="mono-label">WHAT A DEFENDER CAN OBSERVE</p><h3>Abnormal identity claims and subsequent Kerberos use</h3><p>A forged TGT is created away from the KDC, but using it involves later service-ticket requests and resource logons. Investigations should correlate identity claims, ticket lifetimes, source systems, and directory activity rather than rely on one event.</p></article><article class="rubrik-fit"><p class="mono-label">WHERE RUBRIK FITS</p><h3>Clean recovery plus domain-key invalidation</h3><p>Active Directory Forest Recovery includes a double <code>krbtgt</code> reset. That invalidates Golden Tickets based on the old domain keys. A recovery point before the malicious ACL/GPO changes and post-recovery tests complete the proof.</p></article></div>
+
+      <a class="next-phase" href="#recovery"><span>Recovery / proof</span><strong>Invalidate the old material and test the recovered domain.</strong><b aria-hidden="true">↓</b></a>
+    </section>
+
+    <section class="recovery" id="recovery" aria-labelledby="recovery-title">
+      <div class="wrap">
+        <p class="eyebrow">RECOVERY / EVIDENCE BEFORE ASSUMPTIONS</p>
+        <div class="recovery-heading"><h2 id="recovery-title">Restore the directory.<br>Invalidate what the attacker took.<br>Test the result.</h2><p>A recovery point can contain the attacker’s ACL or GPO changes. Rubrik’s activity evidence helps place the recovery before those changes; credential invalidation and verification address different parts of the problem.</p></div>
+        <ol class="recovery-steps">
+          <li><span>01</span><div><h3>Read the activity record</h3><p>Identify the malicious ACL writes and GPO changes, including the writer and timestamp. These are immutable activity records, not a claim that Rubrik classified every earlier phase as anomalous.</p></div></li>
+          <li><span>02</span><div><h3>Select a point before the persistence</h3><p>The selected recovery point must predate the malicious ACL and GPO changes. “Latest” and “suitable for this incident” are not necessarily the same point.</p></div></li>
+          <li><span>03</span><div><h3>Orchestrate forest recovery</h3><p>Recover into the isolated recovery environment. ADFR’s double krbtgt reset invalidates Golden Tickets based on the old domain keys; the recovered DC also has a new machine key.</p></div></li>
+          <li><span>04</span><div><h3>Replay the attacker’s material</h3><p>Target the recovered DC explicitly and check reachability first. A network error is not evidence that a ticket or key was invalidated.</p></div></li>
+        </ol>
+        <div class="verification-table" role="table" aria-label="Recovery verification results">
+          <div class="verification-row verification-head" role="row"><span role="columnheader">Test</span><span role="columnheader">Expected result in this lab</span><span role="columnheader">What it establishes</span></div>
+          <div class="verification-row" role="row"><strong role="cell">Replay saved Golden Ticket</strong><span role="cell" class="test-result">Rejected</span><p role="cell">The old krbtgt signature is no longer trusted after the double reset.</p></div>
+          <div class="verification-row" role="row"><strong role="cell">Forge again with the old krbtgt key</strong><span role="cell" class="test-result">Rejected</span><p role="cell">The key material is invalidated, not only one previously saved ticket.</p></div>
+          <div class="verification-row" role="row"><strong role="cell">Retry Sally’s DCSync rights</strong><span role="cell" class="test-result conditional">Access denied</span><p role="cell">Expected only when the recovery point predates the domain-root ACL changes. Other failures are reported as inconclusive.</p></div>
+          <div class="verification-row" role="row"><strong role="cell">Replay the ZF-DC1$ Silver Ticket</strong><span role="cell" class="test-result">Rejected</span><p role="cell">The recovered DC’s changed machine key no longer validates the forged CIFS ticket.</p></div>
+        </div>
+        <aside class="recovery-caveat"><h3>Separate follow-up: exposed service credentials</h3><p>A Silver Ticket signed with a service account’s key is outside the machine-key example above. Rotate exposed service credentials separately; a krbtgt reset alone does not revoke those tickets.</p></aside>
+      </div>
+    </section>
+
+    <section class="discussion wrap" aria-labelledby="discussion-title">
+      <p class="eyebrow">ASSUME BREACH / PRACTICAL QUESTIONS</p><h2 id="discussion-title">Take the investigation back to your team.</h2>
+      <div class="question-list">
+        <details><summary>Which service accounts have both SPNs and excessive privilege?</summary><p>Review privilege and credential strength together. A long, random service credential changes the offline-guessing discussion; removing unnecessary privilege changes the potential impact.</p></details>
+        <details><summary>Who can change AdminSDHolder or domain-root replication rights?</summary><p>Document the current ACLs and how changes are reviewed. Include attribution and recovery-point evidence in the answer.</p></details>
+        <details><summary>How do we distinguish machine-key and service-account ticket invalidation?</summary><p>Identify the key that signed the forged service ticket. Apply the matching machine or service credential rotation instead of treating krbtgt as the answer to every forged ticket.</p></details>
+        <details><summary>Can we show that our recovery point predates the attacker’s changes?</summary><p>Use the activity record and test the recovered result. Include a reachability check so a network problem cannot be mistaken for successful invalidation.</p></details>
+      </div>
+    </section>
+
+    <section class="sources wrap" id="sources" aria-labelledby="sources-title">
+      <p class="eyebrow">SOURCES / TECHNIQUE REFERENCES</p><h2 id="sources-title">Read the underlying material.</h2>
+      <div class="source-list">
+        <a href="https://www.helpnetsecurity.com/2026/03/24/mandiant-m-trends-2026-report/" target="_blank" rel="noopener"><span>REAL-WORLD STATISTICS</span><strong>Mandiant M-Trends 2026 report coverage</strong><p>Access hand-off and dwell-time figures used on this page.</p></a>
+        <a href="https://newsroom.ibm.com/2026-07-29-ibm-study-one-in-four-malicious-breaches-are-ai-enabled,-costing-companies-6-million-on-average" target="_blank" rel="noopener"><span>REAL-WORLD STATISTICS</span><strong>IBM Cost of a Data Breach 2026</strong><p>Study scope and global average breach-cost figure.</p></a>
+        <a href="https://www.microsoft.com/en-us/security/blog/2024/10/11/microsofts-guidance-to-help-mitigate-kerberoasting/" target="_blank" rel="noopener"><span>DEFENDER GUIDANCE</span><strong>Microsoft guidance to help mitigate Kerberoasting</strong><p>Service-account and credential-hardening recommendations.</p></a>
+        <a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-075a" target="_blank" rel="noopener"><span>DOCUMENTED ADVERSARY BEHAVIOR</span><strong>CISA, FBI, and MS-ISAC on LockBit 3.0</strong><p>Includes documented Group Policy and PsExec distribution options.</p></a>
+        <a href="https://attack.mitre.org/techniques/T1558/" target="_blank" rel="noopener"><span>TECHNIQUE TAXONOMY</span><strong>MITRE ATT&amp;CK: Steal or Forge Kerberos Tickets</strong><p>Kerberoasting, Silver Ticket, and Golden Ticket technique references.</p></a>
+        <a href="https://attack.mitre.org/techniques/T1484/001/" target="_blank" rel="noopener"><span>TECHNIQUE TAXONOMY</span><strong>MITRE ATT&amp;CK: Group Policy Modification</strong><p>The policy-modification technique used in Phase 4.</p></a>
+      </div>
+    </section>
+
+    <section class="closing wrap"><p class="eyebrow">THE LAB’S CONCLUSION</p><h2>Assume breach.<br>Choose the recovery point from evidence.<br>Verify credential invalidation.</h2><a class="button" href="#phase-1">Replay the five phases <span aria-hidden="true">↑</span></a></section>
+  </main>
+
+  <footer class="site-footer"><div><strong>RUBRIK / CYBER RANGE</strong><p>Zaffre Fashion Group is fictional. This guided briefing contains no credentials, secret keys, or attack commands.</p></div><p>Demonstrate only in an authorized, isolated lab. Use the exercise to assess your team’s detection and recovery readiness.</p><a href="#top">Back to top ↑</a></footer>
+  <script src="./src/main.js"></script>
+</body>
+</html>
